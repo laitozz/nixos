@@ -16,7 +16,6 @@
       hw.grub
       hw.qmk
       hw.keyd
-      hw.zswap
     ];
 
     # Hardware config 
@@ -34,21 +33,21 @@
       boot.kernelModules = [ "kvm-amd" ];
       boot.extraModulePackages = [ ];
 
-      boot.resumeDevice = "/dev/disk/by-partlabel/swappart";
+      boot.resumeDevice = "/dev/disk/by-partlabel/swap";
 
       fileSystems."/" =
-        { device = "/dev/disk/by-partlabel/nixpart";
+        { device = "/dev/disk/by-partlabel/nixos";
           fsType = "ext4";
         };
 
       fileSystems."/boot" =
-        { device = "/dev/disk/by-partlabel/bootpart";
+        { device = "/dev/disk/by-partlabel/boot";
           fsType = "vfat";
           options = [ "fmask=0077" "dmask=0077" ];
         };
 
       swapDevices =
-        [ { device = "/dev/disk/by-partlabel/swappart"; }
+        [ { device = "/dev/disk/by-partlabel/swap"; }
         ];
 
       # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
