@@ -16,6 +16,7 @@
       hw.grub
       hw.qmk
       hw.keyd
+      hw.asus
     ];
 
     # Hardware config 
