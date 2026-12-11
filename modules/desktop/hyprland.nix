@@ -12,6 +12,7 @@
         hyprlock
         hyprcursor
         hyprsunset
+        hyprdynamicmonitors
         wlogout
         awww
         pywal
