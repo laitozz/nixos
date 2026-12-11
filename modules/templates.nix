@@ -30,6 +30,7 @@
     sw.dev
   ];
   sw.templates._.extra.includes = [
+    sw.extra
     sw.minecraft # Broken?
   ];
 }
