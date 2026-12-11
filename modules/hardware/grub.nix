@@ -9,12 +9,16 @@
         device = "nodev";
         useOSProber = true;
         efiSupport = true;
+        fontSize = 32;
         extraEntries = ''
-          menuentry "PowerOff" {
+          menuentry "Power Off" {
             halt
           }
+          menuentry "UEFI Firmware Settings" {
+            fwsetup
+          }
         '';
-        # theme = pkgs.sleek-grub-theme.override { withStyle = "dark"; };
+        theme = pkgs.sleek-grub-theme.override { withStyle = "dark"; };
       };
     };
   };
