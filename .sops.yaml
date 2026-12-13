@@ -9,7 +9,7 @@
 keys:
   - &user_fenix age1evu0aehuzp4lts9ksmfn5yhusyd6ua2e94slsnrcry566narha0qgv0vh8
   - &host_fenix age18wy0p9v80jem5ee7ucaygdf2j7tu35lztyn9lx6gjzyqa7xht9tqnwm5gl
-  - &host_fenix age1e05qaxh00qexwpafsjpv6977ua64gv0spg5snqhjf479dmaudq9s3szjua
+  - &host_fenix2 age1e05qaxh00qexwpafsjpv6977ua64gv0spg5snqhjf479dmaudq9s3szjua
   - &host_rpi   age15gypt433tzm6wyygg26w9vtwuk8ug84nrv0a84zy3qa8phlre3uqadymh5
 creation_rules:
   - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
@@ -17,4 +17,5 @@ creation_rules:
     - age:
       - *host_fenix
       - *user_fenix
+      - *host_fenix2
       - *host_rpi
