@@ -31,6 +31,7 @@
   ];
   sw.templates._.extra.includes = [
     sw.extra
+    sw.ai
     sw.minecraft # Broken?
   ];
 }
