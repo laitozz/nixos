@@ -15,6 +15,22 @@
         "type": "github"
       }
     },
+    "fcc": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797380516,
+        "narHash": "sha256-qtJKd53xGTPA2DhTtoSyOe4J+IrjI6zneRG5Q8ooGyU=",
+        "owner": "Alishahryar1",
+        "repo": "free-claude-code",
+        "rev": "fd1879d08f12abce3dfb5d7e0a1372feca2497af",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Alishahryar1",
+        "repo": "free-claude-code",
+        "type": "github"
+      }
+    },
     "flake-file": {
       "locked": {
         "lastModified": 1796241694,
@@ -70,6 +86,26 @@
         "repo": "flake-parts",
         "type": "github"
       }
+    },
+    "free-claude-code": {
+      "inputs": {
+        "fcc": "fcc",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pyproject-build-systems": "pyproject-build-systems",
+        "pyproject-nix": "pyproject-nix",
+        "uv2nix": "uv2nix"
+      },
+      "locked": {
+        "path": "./modules/packages/_fcc",
+        "type": "path"
+      },
+      "original": {
+        "path": "./modules/packages/_fcc",
+        "type": "path"
+      },
+      "parent": []
     },
     "freesmlauncher": {
       "inputs": {
@@ -247,11 +283,62 @@
         "type": "github"
       }
     },
+    "pyproject-build-systems": {
+      "inputs": {
+        "nixpkgs": [
+          "free-claude-code",
+          "nixpkgs"
+        ],
+        "pyproject-nix": [
+          "free-claude-code",
+          "pyproject-nix"
+        ],
+        "uv2nix": [
+          "free-claude-code",
+          "uv2nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794012432,
+        "narHash": "sha256-zBKFTg7tEGApNt+CEKI5+WNNomD5MZqYNBr+r6/Bmdg=",
+        "owner": "pyproject-nix",
+        "repo": "build-system-pkgs",
+        "rev": "bdbc5f8dd2ad6136bb2ccecb14f6ec343965b194",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "build-system-pkgs",
+        "type": "github"
+      }
+    },
+    "pyproject-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "free-claude-code",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793820880,
+        "narHash": "sha256-NUMabnvaL/0Ah9WM9pBMXEp+dQjMSYjezZ/fNjXouLQ=",
+        "owner": "pyproject-nix",
+        "repo": "pyproject.nix",
+        "rev": "d43f0e74444c1f266c640fc49ce6ce6fb69d33c3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "pyproject.nix",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "den": "den",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",
+        "free-claude-code": "free-claude-code",
         "freesmlauncher": "freesmlauncher",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
@@ -278,6 +365,31 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "uv2nix": {
+      "inputs": {
+        "nixpkgs": [
+          "free-claude-code",
+          "nixpkgs"
+        ],
+        "pyproject-nix": [
+          "free-claude-code",
+          "pyproject-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793272761,
+        "narHash": "sha256-3CE1CEwprYlHRlRVkXDkhqec0jjF9Cti7tdk8vVDsCM=",
+        "owner": "pyproject-nix",
+        "repo": "uv2nix",
+        "rev": "c361746c7d630d98b972378290547c8d35542a7a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "uv2nix",
         "type": "github"
       }
     }

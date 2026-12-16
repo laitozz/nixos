@@ -10,6 +10,10 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    free-claude-code = {
+      url = "path:./modules/packages/_fcc";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     freesmlauncher = {
       url = "github:FreesmTeam/FreesmLauncher";
       inputs.nixpkgs.follows = "nixpkgs";
