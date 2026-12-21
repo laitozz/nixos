@@ -6,6 +6,7 @@
     provides.to-users.includes = [
       sw.templates._.full
       sw.templates._.extra
+      sw.templates._.server
     ];
 
     # Included hardware modules

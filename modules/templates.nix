@@ -29,6 +29,13 @@
   sw.templates._.dev.includes = [
     sw.dev
   ];
+  sw.templates._.server.includes = [
+    sw.templates._.base
+    sw.ai
+    sw.docker
+    sw.syncthing
+    sw.matrix
+  ];
   sw.templates._.extra.includes = [
     sw.extra
     sw.ai
