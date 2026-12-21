@@ -8,7 +8,8 @@
     nixos = { pkgs, ... }: {
       environment.systemPackages = with pkgs; [
         claude-code
-        uv # needed for fcc
+        opencode
+        deepseek-harness
       ];
     };
   };
