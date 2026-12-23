@@ -5,7 +5,7 @@
       autostart = false;
       address = [ "10.6.0.3/32" ];
       dns = [ "10.6.0.1" ];
-      privateKeyFile = config.sops.secrets."wireguard/home-router".path;
+      privateKeyFile = config.sops.secrets."wireguard/home_router".path;
       peers = [{
         allowedIPs = [ "0.0.0.0/0" "::/0" ];
         endpoint = "91.153.77.229:51820";

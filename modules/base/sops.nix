@@ -20,7 +20,7 @@
     sops.age.keyFile = "/var/lib/sops-nix/key.txt";
     sops.age.generateKey = true;
     # Secrets
-    sops.secrets."wireguard/home-router" = { };
+    sops.secrets."wireguard/home_router" = { };
     sops.secrets."searx" = { };
   };
 }
