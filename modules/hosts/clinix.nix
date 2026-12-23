@@ -1,11 +1,11 @@
 { sw, hw, ... }: {
   # host aspect
-  den.aspects.fenix = {
+  den.aspects.clinix = {
 
     # Which software modules to use
     provides.to-users.includes = [
       sw.templates._.full
-      sw.templates._.extra
+      sw.templates._.server
     ];
 
     # Included hardware modules
