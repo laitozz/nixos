@@ -31,7 +31,6 @@
   ];
   sw.templates._.server.includes = [
     sw.templates._.base
-    sw.ai
     sw.docker
     sw.syncthing
     sw.matrix
