@@ -43,7 +43,7 @@
           # base_url = "localhost:8888";
           port = "8888";
           bind_address = "127.0.0.1";
-          secret_key = config.sops.secrets.searx.path;
+          secret_key = "changethisbspasswordfrbro";
           limiter = false;
           public_instance = false;
           image_proxy = false;

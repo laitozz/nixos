@@ -14,13 +14,22 @@
       sops
       age
     ];
-    # TODO: Add desktop and confirm this works
     sops.defaultSopsFile = ../../secrets/common.yaml;
-    sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+    sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ]; # Be sure that this matches ~/.config/sops/age/keys.txt
     sops.age.keyFile = "/var/lib/sops-nix/key.txt";
     sops.age.generateKey = true;
     # Secrets
-    sops.secrets."wireguard/home_router" = { };
+    sops.secrets."wireguard/home_router/private_key" = { };
     sops.secrets."searx" = { };
+    sops.secrets."github/access_token" = { };
   };
 }
+
+# TODO: make this a script
+
+# To add new device:
+# 1. $ nix-shell -p ssh-to-age --run 'ssh-keyscan YOURDOMAINHERE | ssh-to-age'
+# 2. Add output to .sops.yaml as new key
+# 3. $ sops updatekeys secrets/*
+# 4. Ensure that /var/lib/sops-nix/key.txt matches public key, else run:
+#   - $ ssh-to-age -private-key -i /etc/ssh/ssh_host_ed25519_key > /var/lib/sops-nix/key.txt
