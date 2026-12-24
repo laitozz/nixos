@@ -1,6 +1,6 @@
 { sw, ... }: {
   sw.git = {
-    homeManager = { pkgs, config, ... }: {
+    homeManager = { pkgs, osConfig, ... }: {
       programs.git = {
         enable = true;
         settings = {
@@ -15,13 +15,14 @@
           "github.com" = {
             user         = "laitozz";
             git_protocol = "https";
-            oauth_token  = config.sops.secrets."github/access_token";
+            # FIX: probably has something to do with homeManager instead of nixos
+            oauth_token  = osConfig.sops.secrets."github/access_token".path;
             users = {
               laitozz = { 
-                oauth_token = config.sops.secrets."github/access_token";
+                oauth_token = osConfig.sops.secrets."github/access_token".path;
               };
             };
-        };
+          };
         };
       };
     };

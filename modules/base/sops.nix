@@ -5,7 +5,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  sw.sops.nixos = { pkgs, ... }: {
+  sw.sops.nixos = { pkgs, config, ... }: {
     imports = [
       inputs.sops-nix.nixosModules.sops
     ];
@@ -18,12 +18,20 @@
     sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ]; # Be sure that this matches ~/.config/sops/age/keys.txt
     sops.age.keyFile = "/var/lib/sops-nix/key.txt";
     sops.age.generateKey = true;
-    # Secrets
-    sops.secrets."wireguard/home_router/private_key" = { };
-    sops.secrets."searx" = { };
-    sops.secrets."github/access_token" = { };
+    sops.secrets = let
+      forUsers = {
+        group = "users";
+        mode = "0440";
+      };
+    in
+    {
+      "wireguard/home_router/private_key" = { };
+      "searx" = { };
+      "github/access_token" = forUsers;
+    };
   };
 }
+# NOTE: use osConfig in home-manager modules. Eg. git.nix.
 
 # TODO: make this a script
 

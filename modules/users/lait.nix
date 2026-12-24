@@ -19,6 +19,5 @@
       time.timeZone = "Europe/Helsinki";
       time.hardwareClockInLocalTime = true;
     };
-    
   };
 }
