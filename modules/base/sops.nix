@@ -18,6 +18,7 @@
     sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ]; # Be sure that this matches ~/.config/sops/age/keys.txt
     sops.age.keyFile = "/var/lib/sops-nix/key.txt";
     sops.age.generateKey = true;
+
     sops.secrets = let
       forUsers = {
         group = "users";
